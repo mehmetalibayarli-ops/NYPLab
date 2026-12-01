@@ -1,27 +1,25 @@
 namespace NYPLab_Proje.Models;
-using NYPLab_Proje.Enums;
 
-public class Cihaz
+public abstract class Cihaz
 {
     public string Kimlik { get; private set; }
     public string Ad { get; private set; }
     public bool AcikMi { get; private set; }
-    public CihazTuru CihazTuru { get; private set; }
+   
 
-    public Cihaz(string kimlik, string ad, CihazTuru cihazTuru)
+    public Cihaz(string kimlik, string ad)
     {
-        if (string.IsNullOrEmpty(kimlik))
+        if (string.IsNullOrWhiteSpace(kimlik))
             throw new ArgumentException("Cihaz kimliği boş olamaz");
-        if (string.IsNullOrEmpty(ad))
+        if (string.IsNullOrWhiteSpace(ad))
             throw new ArgumentException("Cihaz adı boş olamaz");
         
         Kimlik = kimlik.Trim();
         Ad = ad.Trim();
-        CihazTuru = cihazTuru;
         AcikMi = false;
     }
 
-    public void Ac()
+    public virtual void Ac()
     {
         if(AcikMi)
         {
@@ -43,12 +41,13 @@ public class Cihaz
         Console.WriteLine($"[{Kimlik}] {Ad} cihazı kapatıldı.");
     }
 
-    public void BilgileriGoster()
+    public virtual void BilgileriGoster()
     {
         Console.WriteLine($"Cihaz Kimliği: {Kimlik}");
         Console.WriteLine($"Cihaz Adı: {Ad}");
-        Console.WriteLine($"Cihaz Turu: {CihazTuru}");
         Console.WriteLine($"Cihaz Açık mı:  {AcikMi}");
-        Console.WriteLine("=====================================");
+        
     }
 }
+
+
