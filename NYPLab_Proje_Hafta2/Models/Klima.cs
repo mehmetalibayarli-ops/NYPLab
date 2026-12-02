@@ -5,6 +5,7 @@ namespace NYPLab_Proje.Models;
 public class Klima:Cihaz,IAyarlanabilir
 {
     public int HedefSicaklik { get; private set; }
+    public string AyarBilgisi => "Hedef Sıcaklık (16-30 °C)";
 
     public Klima(string kimlik, string ad):base(kimlik,ad)
     {
@@ -28,6 +29,9 @@ public class Klima:Cihaz,IAyarlanabilir
     public override void BilgileriGoster()
     {
         base.BilgileriGoster();
-        Console.WriteLine($"Hedef Sicaklik: {HedefSicaklik}°C");
+        Console.WriteLine($"Hedef Sicaklik: {HedefSicaklik}");
     }
+
+    
 }
+    

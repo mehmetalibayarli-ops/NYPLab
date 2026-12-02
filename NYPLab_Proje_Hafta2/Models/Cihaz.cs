@@ -19,7 +19,7 @@ public abstract class Cihaz
         AcikMi = false;
     }
 
-    public virtual void Ac()
+    public void Ac()
     {
         if(AcikMi)
         {
