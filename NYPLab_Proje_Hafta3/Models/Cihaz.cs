@@ -9,13 +9,9 @@ public abstract class Cihaz
 
     public Cihaz(string kimlik, string ad)
     {
-        if (string.IsNullOrWhiteSpace(kimlik))
-            throw new ArgumentException("Cihaz kimliği boş olamaz");
-        if (string.IsNullOrWhiteSpace(ad))
-            throw new ArgumentException("Cihaz adı boş olamaz");
         
-        Kimlik = kimlik.Trim();
-        Ad = ad.Trim();
+        Kimlik = kimlik;
+        Ad = ad;
         AcikMi = false;
     }
 
@@ -27,7 +23,6 @@ public abstract class Cihaz
             return;
         }
         AcikMi = true;
-        Console.WriteLine($"[{Kimlik}] {Ad} cihazı açıldı.");
     }
     
     public void Kapat()
@@ -38,7 +33,6 @@ public abstract class Cihaz
             return;
         }
         AcikMi = false;
-        Console.WriteLine($"[{Kimlik}] {Ad} cihazı kapatıldı.");
     }
 
     public virtual void BilgileriGoster()
