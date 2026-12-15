@@ -55,6 +55,11 @@ public class CihazYoneticisi
     public void CihazAc(string? kimlik)
     {
         Cihaz cihaz = CihazBul(kimlik);
+        if (cihaz.AcikMi)
+        {
+            Console.WriteLine($"[{cihaz.Kimlik}] {cihaz.Ad} cihazı halihazırda açık.");
+            return;
+        }
         cihaz.Ac();
         string mesaj = $"{cihaz.Ad} ({cihaz.Kimlik}) açıldı.";
         _bildirimServisi.BildirimGonder(mesaj);
@@ -64,6 +69,11 @@ public class CihazYoneticisi
     public void CihazKapat(string? kimlik)
     {
         Cihaz cihaz = CihazBul(kimlik);
+        if (!cihaz.AcikMi)
+        {
+            Console.WriteLine($"[{cihaz.Kimlik}] {cihaz.Ad} cihazı halihazırda kapalı.");
+            return;
+        }
         cihaz.Kapat();
         string mesaj = $"{cihaz.Ad} ({cihaz.Kimlik}) kapatıldı.";
         _bildirimServisi.BildirimGonder(mesaj);
